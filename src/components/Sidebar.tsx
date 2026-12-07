@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router'
 import { songs } from '../data/songs'
 import { useTheme } from '../hooks/useTheme'
+import { AboutFooter } from './AboutFooter'
 
 const normalize = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -53,6 +54,7 @@ export function Sidebar() {
           {visible.length === 0 && <li className="none">Nic nenalezeno</li>}
         </ul>
       </nav>
+      <AboutFooter />
     </aside>
   )
 }
