@@ -10,6 +10,11 @@ export interface SongInput {
   notes?: string
   /** Obrázky z public/images/, např. 'images/nad-stadem-koni-pattern.png'. */
   images?: string[]
+  /**
+   * Rytmus pravé ruky / brnkání. `strokes` = jeden znak na políčko (8 = osminy, 16 = šestnáctiny):
+   *   D dolů · U nahoru · X dušený úder · B bas · . nic.  `text` = volný text (taby), monospace.
+   */
+  patterns?: StrumPattern[]
   /** Text s akordy – nad řádky nebo v [hranatých] závorkách. */
   text: string
 }
@@ -28,4 +33,11 @@ export interface Song extends SongInput {
 export interface ChordShape {
   frets: string
   fingers?: string
+}
+
+export interface StrumPattern {
+  name: string
+  strokes?: string
+  text?: string
+  note?: string
 }

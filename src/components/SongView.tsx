@@ -5,6 +5,7 @@ import { chordsInSong, parseSong, transposeLine } from '../lib/songText'
 import type { Song } from '../types'
 import { ChordList } from './ChordList'
 import { SongBody } from './SongBody'
+import { StrumPatterns } from './StrumPatterns'
 
 const FONT_MIN = 11
 const FONT_MAX = 28
@@ -70,6 +71,8 @@ export function SongView({ song }: { song: Song }) {
           ))}
         </div>
       )}
+
+      {song.patterns && song.patterns.length > 0 && <StrumPatterns patterns={song.patterns} />}
 
       {showChords && <ChordList chords={chords} />}
 

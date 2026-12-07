@@ -17,7 +17,7 @@ export type Line =
   | { kind: 'inline'; label: string; segments: Segment[] }
 
 const LABEL_RE =
-  /^\s*(?:(?:R(?:ef)?|Refr[eé]n|Sloka|Bridge|Intro|Outro|Mezihra|P[řr]edehra|Dohra|S[oó]lo|Coda|Chorus|Verse)\s*\d*\s*[:.]|\d+\s*[.:)])/i
+  /^\s*(?:(?:R(?:ef)?|Refr[eé]n|P[řr]edref(?:r[eé]n)?|Pre-?chorus|Sloka|Bridge|Forma|Intro|Outro|Mezihra|P[řr]edehra|Dohra|S[oó]lo|Coda|Chorus|Verse)\s*\d*\s*[:.]|\d+\s*[.:)])/i
 
 /** Tokeny, které se smí vyskytovat na řádku s akordy (taktové čáry, opakování…). */
 const CHORD_LINE_EXTRA_RE = /^(?:\|+:?|:?\|+|[-–—/%*.]+|\(?(?:x\d+|\d+x)\)?|N\.?C\.?)$/i

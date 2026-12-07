@@ -2,12 +2,33 @@ import type { ChordShape } from '../types'
 
 /**
  * Knihovna prstokladů. Klíč je název akordu (česky: B = b/Bb, H = h).
- * Pro vyhledání se názvy sjednocují (Bb → B, Ami → Am), viz chordKey().
+ * Pro vyhledání se názvy sjednocují (Bb → B, Eb → D#, Ami → Am), viz chordKey().
  */
 export const CHORD_SHAPES: Record<string, ChordShape> = {
+  // ---- základní otevřené ----
   C: { frets: 'x32010', fingers: '032010' },
-  Dm: { frets: 'xx0231', fingers: '000231' },
+  D: { frets: 'xx0232', fingers: '000132' },
+  E: { frets: '022100', fingers: '023100' },
   F: { frets: '133211', fingers: '134211' },
   G: { frets: '320003', fingers: '210003' },
+  A: { frets: 'x02220', fingers: '001230' },
   B: { frets: 'x13331', fingers: '012341' },
+  Dm: { frets: 'xx0231', fingers: '000231' },
+  Em: { frets: '022000', fingers: '023000' },
+  Am: { frets: 'x02210', fingers: '002310' },
+  'F#m': { frets: '244222', fingers: '134111' },
+  Hm: { frets: 'x24432', fingers: '013421' },
+
+  // ---- sus / add ----
+  Asus2: { frets: 'x02200', fingers: '001200' },
+  Asus4: { frets: 'x02230', fingers: '001230' },
+  Csus2: { frets: 'x30033', fingers: '010034' },
+  Cadd9: { frets: 'x32033', fingers: '021034' },
+  Dsus2: { frets: 'xx0230', fingers: '000130' },
+
+  // ---- z tvých papírů ----
+  Hsus4: { frets: 'x24422', fingers: '013411' }, // Aneta Langerová (v originále „Bsus4“)
+  'C#m': { frets: 'x46654', fingers: '013421' },
+  'D#': { frets: 'x6534x', fingers: '043120' }, // = Eb (Es), Wanastowi Vjecy
+  'F/C': { frets: 'x3321x', fingers: '034210' }, // Let It Be
 }
