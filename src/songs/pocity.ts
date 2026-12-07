@@ -31,6 +31,8 @@ A ranní probuzení a slova o štěstí, neboj se to nic není
 G               D                     Emi         C
 Pohled a okouzlení, a prázdný náměstí na znamení.
 
+Cadd9
+
             G        D         Emi          C
 R: Jenže ty neslyšíš, jenže ty neposloucháš,
             G       D          Emi          C
@@ -48,6 +50,8 @@ G                  D      Emi         C
 Říkej si o mně, co chceš. Já jsem byl odjakživa blázen.
 G               D       Emi             C
 Nevím, co nechápeš, ale vrať se na zem.
+
+Cadd9
 
 R: Jenže ty neslyšíš...
 
