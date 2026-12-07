@@ -1,0 +1,58 @@
+import { useState } from 'react'
+import { NavLink, useNavigate } from 'react-router'
+import { songs } from '../data/songs'
+import { useTheme } from '../hooks/useTheme'
+
+const normalize = (s: string) =>
+  s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+
+export function Sidebar() {
+  const [query, setQuery] = useState('')
+  const navigate = useNavigate()
+  const { theme, toggleTheme } = useTheme()
+
+  const q = normalize(query.trim())
+  const visible = q ? songs.filter((s) => normalize(`${s.title} ${s.artist ?? ''}`).includes(q)) : songs
+
+  return (
+    <aside className="sidebar">
+      <div className="side-head">
+        <div className="side-title">
+          <h1>Zpěvník</h1>
+          <button
+            className="btn icon"
+            onClick={toggleTheme}
+            title={theme === 'light' ? 'Tmavý režim' : 'Světlý režim'}
+            aria-label="Přepnout světlý / tmavý režim"
+          >
+            {theme === 'light' ? '☾' : '☀'}
+          </button>
+        </div>
+        <input
+          type="search"
+          placeholder="Hledat…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            const first = visible[0]
+            if (e.key === 'Enter' && first) navigate(`/${first.id}`)
+            if (e.key === 'Escape') setQuery('')
+          }}
+        />
+      </div>
+      <nav>
+        <ul className="song-list">
+          {visible.map((song) => (
+            <li key={song.id}>
+              <NavLink to={`/${song.id}`}>
+                {song.title}
+                {song.artist && <span className="artist">{song.artist}</span>}
+              </NavLink>
+            </li>
+          ))}
+          {visible.length === 0 && <li className="none">Nic nenalezeno</li>}
+        </ul>
+      </nav>
+    </aside>
+  )
+}

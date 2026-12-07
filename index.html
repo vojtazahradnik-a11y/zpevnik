@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zpěvník</title>
+    <meta name="claude:search" content="Osobní kytarový zpěvník: vlevo seznam písniček s vyhledáváním, vpravo text s akordy nad řádky. U písničky se zobrazují diagramy prstokladů, jde transponovat a měnit velikost písma. Světlý i tmavý režim, funguje i na mobilu." />
+    <script>
+      // nastaví uložený režim ještě před vykreslením (bez probliknutí); výchozí je světlý
+      try {
+        if (JSON.parse(localStorage.getItem('theme')) === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

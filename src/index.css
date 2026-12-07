@@ -1,0 +1,195 @@
+/* ---------- barvy (výchozí světlý režim) ---------- */
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #6b6b70;
+  --line: #e2e2e6;
+  --panel: #f6f6f8;
+  --hover: #ebebef;
+  --selected: #fbe3df;
+  --chord: #b3261e;
+  --dot: #2b2b2b;
+  --dot-text: #ffffff;
+  --barre: #9e9e9e;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #161618;
+  --fg: #ececef;
+  --muted: #9a9aa2;
+  --line: #2e2e33;
+  --panel: #1e1e21;
+  --hover: #28282c;
+  --selected: #3d2220;
+  --chord: #ff7a6e;
+  --dot: #e6e6e6;
+  --dot-text: #161618;
+  --barre: #77777d;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+button { font: inherit; color: inherit; }
+
+.layout { display: flex; height: 100%; }
+
+/* ---------- seznam vlevo ---------- */
+.sidebar {
+  width: 280px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+.side-head { padding: 16px 14px 10px; }
+.side-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.side-title h1 { font-size: 18px; margin: 0; }
+.side-head input {
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.sidebar nav { flex: 1; overflow-y: auto; }
+.song-list { list-style: none; margin: 0; padding: 4px 8px 16px; }
+.song-list a { display: block; padding: 6px 10px; border-radius: 7px; color: inherit; text-decoration: none; }
+.song-list a:hover { background: var(--hover); }
+.song-list a.active { background: var(--selected); }
+.song-list .artist { display: block; font-size: 12px; color: var(--muted); }
+.song-list .none { padding: 6px 10px; color: var(--muted); }
+
+/* ---------- tlačítka ---------- */
+.btn, .group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  overflow: hidden;
+}
+.btn, .group button {
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+.btn { border: 1px solid var(--line); }
+.btn:hover, .group button:hover { background: var(--hover); }
+.btn.on { background: var(--selected); }
+.btn.icon { padding: 2px 9px; font-size: 16px; }
+.group .value {
+  min-width: 2.8em;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+/* ---------- písnička ---------- */
+.main { flex: 1; min-width: 0; overflow-y: auto; }
+.empty { padding: 40px; color: var(--muted); margin: 0; }
+.song { padding: 24px 32px 80px; max-width: 960px; }
+.song-head { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.song-head .back { display: none; }
+.titles { flex: 1; min-width: 200px; }
+.titles h2 { margin: 0; font-size: 24px; line-height: 1.2; }
+.meta { margin-top: 2px; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.notes {
+  white-space: pre-wrap;
+  background: var(--panel);
+  border-left: 3px solid var(--chord);
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.images { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.images img {
+  display: block;
+  max-width: 100%;
+  max-height: 280px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* ---------- text s akordy ---------- */
+.song-body {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  line-height: 1.4;
+  tab-size: 4;
+  overflow-x: auto;
+}
+.line { white-space: pre; min-height: 1.4em; }
+.line.inline { white-space: normal; margin-top: 0.25em; }
+.seg { display: inline-flex; flex-direction: column; vertical-align: bottom; }
+.seg .c, .seg .l { white-space: pre; }
+.seg .c:not(:empty) { padding-right: 0.6ch; }
+.seg .c:empty::before, .seg .l:empty::before { content: '\200b'; }
+.chord, .seg .c { color: var(--chord); font-weight: 700; }
+.label { font-weight: 700; }
+
+/* ---------- prstoklady ---------- */
+.chord-list { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 20px; }
+.chord-diagram { margin: 0; text-align: center; }
+.chord-diagram figcaption {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--chord);
+}
+.chord-diagram svg { display: block; overflow: visible; }
+.chord-diagram text { text-anchor: middle; font-family: ui-monospace, Menlo, monospace; }
+.cd-fret, .cd-string { stroke: var(--muted); stroke-width: 1; }
+.cd-nut { fill: var(--fg); }
+.cd-mark { font-size: 11px; fill: var(--fg); }
+.cd-open { fill: none; stroke: var(--fg); stroke-width: 1; }
+.cd-basefret { font-size: 10px; fill: var(--muted); text-anchor: end !important; }
+.cd-barre { fill: var(--barre); }
+.cd-dot { fill: var(--dot); }
+.cd-finger { font-size: 9px; font-weight: 700; fill: var(--dot-text); }
+.cd-name { font-size: 9px; fill: var(--muted); }
+.chord-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  padding: 8px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+}
+.chord-missing span { font-family: ui-monospace, Menlo, monospace; font-weight: 700; color: var(--chord); }
+.chord-missing small { font-size: 11px; }
+
+/* ---------- mobil: seznam a písnička se přepínají ---------- */
+@media (max-width: 700px) {
+  .sidebar { width: 100%; border-right: 0; }
+  .main { display: none; }
+  .on-song .sidebar { display: none; }
+  .on-song .main { display: block; }
+  .song-head .back { display: inline-flex; }
+  .song { padding: 14px 14px 60px; }
+  .chord-list { gap: 4px 10px; }
+  .chord-diagram svg { width: 64px; height: auto; }
+}
+
+@media print {
+  .layout { display: block; }
+  .sidebar, .tools, .song-head .back { display: none !important; }
+  .main { overflow: visible; }
+}
