@@ -4,7 +4,9 @@ export default {
   title: 'Atentát',
   artist: 'Kryštof',
   key: 'A',
-  notes: `4/4. Z papíru: A hraješ jako Asus2, D jako Dsus2 → D (Dsus2 čtvrťová, D tečkovaná půlová).
+  notes: `4/4. Akordy z webu, ale A → Asus2; ve sloce D → Dsus2 D (Dsus2 čtvrťová, D tečkovaná půlová).
+Refrén: |: Asus2 | E | F#m | Dsus2 :| furt dokola.
+Mezihra: | Asus2 | Asus2 | Hm | Hm |
 Forma:
   Intro 2 kolečka
   1. sloka 2 kolečka
@@ -20,58 +22,58 @@ Forma:
     { name: 'Strumming – refrén', strokes: 'D...D.DU' },
   ],
   text: `
-A E F#m D
-A E F#m D
+Asus2 E F#m Dsus2 D
+Asus2 E F#m Dsus2 D
 
-   A         E
+   Asus2     E
 1. Atentát, v posteli,
-   F#m            D
+   F#m            Dsus2 D
    vše co mám rád rozdělí,
-          A                E
+          Asus2            E
    na dva ostrovy, od sebe daleko,
-   F#m              D
+   F#m              Dsus2 D
    všechno v nás už přeteklo.
 
-     A
+     Asus2
 Ref: Jsme uvězněni v tělech,
-         D                       C#m7
+         E
      jak hudba v decibelech, húúúhúúú.
-         F#m                        E      D         C#m7
+         F#m                        Dsus2
      zas budem šťastni, tak prosím, zhasni svět, húúúhúúú.
 
-  F#m D
+Mezihra: | Asus2 | Asus2 | Hm | Hm |
 
-   A         E
+   Asus2     E
 2. Atentát, v posteli,
-   F#m                  D
+   F#m                  Dsus2 D
    už tolikrát jsme umřeli,
-            A                E
+            Asus2            E
    ve tmách za slovy, daleko od nebe,
-   F#m          D
+   F#m           Dsus2 D
    míjíš mě a já Tebe.
 
-     A
+     Asus2
 Ref: Jsme uvězněni v tělech,
-     D
+     E
      jak kulky v revolverech,
-     A   E         F#m                D                A
+     Asus2 E       F#m                Dsus2            Asus2
      húúúhúúú, zas budem šťastni, tak prosím, zhasni svět,
-         E           F#m                D                A
+         E           F#m                Dsus2            Asus2
      húúúhúúú, zítra budem šťastni, tak prosím, zhasni hned,
-         E         F#m                D                A
+         E         F#m                Dsus2            Asus2
      húúúhúúú, zas budem šťastni, tak prosím, zhasni svět,
-         E         F#m     D   A
+         E         F#m     Dsus2   Asus2
      húúúhúúú, húúúhúúú
 
-  H7 D A Em A Em F#m D A E D
+Mezihra: | Asus2 | Asus2 | Hm | Hm |
 
-     A   E         F#m                D                A
+     Asus2 E       F#m                Dsus2            Asus2
      húúúhúúú, zas budem šťastni, tak prosím, zhasni svět,
-         E            F#m                 D               A
+         E            F#m               Dsus2          Asus2
      húúúhúúú, zítra budem šťastni, tak prosím zhasni hned,
-         E         F#m                D                A
+         E         F#m                Dsus2            Asus2
      húúúhúúú, zas budem šťastni, tak prosím, zhasni svět,
-         E      F#m  D  A
+         E      F#m  Dsus2   Asus2
      húúúhúúú
 `,
 } satisfies SongInput

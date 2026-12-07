@@ -2,6 +2,7 @@ import type { SongInput } from '../types'
 
 export default {
   title: 'Řekni, kde ty kytky jsou',
+  toLearn: true,
   artist: 'táborové písně',
   key: 'F',
   text: `

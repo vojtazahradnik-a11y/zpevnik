@@ -2,6 +2,7 @@ import type { SongInput } from '../types'
 
 export default {
   title: 'Rodné údolí',
+  toLearn: true,
   artist: 'táborové písně',
   key: 'D',
   text: `

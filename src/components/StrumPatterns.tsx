@@ -6,17 +6,21 @@ const COUNTS: Record<number, string[]> = {
 }
 const SYMBOL: Record<string, string> = { D: '↓', U: '↑', X: '✕', B: 'B' }
 
-function Grid({ strokes }: { strokes: string }) {
-  const chars = [...strokes.toUpperCase()]
-  const counts = COUNTS[chars.length] ?? chars.map((_, i) => String(i + 1))
+function Grid({ strokes }: { strokes: string | string[] }) {
+  const rows = (Array.isArray(strokes) ? strokes : [strokes]).map((r) => [...r.toUpperCase()])
+  const len = Math.max(...rows.map((r) => r.length))
+  const counts = COUNTS[len] ?? Array.from({ length: len }, (_, i) => String(i + 1))
   return (
-    <div className="strum-grid" style={{ gridTemplateColumns: `repeat(${chars.length}, ${chars.length > 8 ? 1.5 : 2.2}em)` }}>
+    <div className="strum-grid" style={{ gridTemplateColumns: `repeat(${len}, ${len > 8 ? 1.5 : 2.2}em)` }}>
       {counts.map((c, i) => (
         <span key={`c${i}`} className={`count${c.match(/\d/) ? ' beat' : ''}`}>{c}</span>
       ))}
-      {chars.map((ch, i) => (
-        <span key={`s${i}`} className={`stroke s-${ch}`}>{SYMBOL[ch] ?? ''}</span>
-      ))}
+      {rows.flatMap((chars, r) =>
+        Array.from({ length: len }, (_, i) => {
+          const ch = chars[i] ?? '.'
+          return <span key={`s${r}-${i}`} className={`stroke s-${ch}`}>{SYMBOL[ch] ?? ''}</span>
+        }),
+      )}
     </div>
   )
 }

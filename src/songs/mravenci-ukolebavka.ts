@@ -2,6 +2,7 @@ import type { SongInput } from '../types'
 
 export default {
   title: 'Mravenčí ukolébavka',
+  toLearn: true,
   artist: 'Zdeněk Svěrák, Jaroslav Uhlíř',
   key: 'F',
   text: `

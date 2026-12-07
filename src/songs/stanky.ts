@@ -3,44 +3,44 @@ import type { SongInput } from '../types'
 export default {
   title: 'Stánky',
   artist: 'Nedvědi',
-  key: 'D',
+  key: 'A',
   text: `
-D G D Gm D
+A D A Dm A
 úúúúúúúúúúúúúú...
 
-            G
+            D
 1. U stánků na levnou krásu,
-   D          Gm
+   A          Dm
    postávaj a smějou se času,
-     D             A                  D
+     A             E                  A
    s cigaretou a s holkou co nemá kam jít.
 
-                   G
+                   D
 2. Skleniček pár a pár tahů z trávy,
-   D             Gm
+   A             Dm
    uteče den jak večerní zprávy,
-   D            A                   D      D7
+   A            E                   A      A7
    neuměj žít a bouřej se a neposlouchaj.
 
-         G                  A
+         D                  E
 Ref: Jen zahlídli svět, maj na duši vrásky,
-         D        G
+         A        D
      tak málo je, málo je lásky,
-     D              A                     D
+     A              E                     A
      ztracená víra, hrozny z vinic neposbírá.
 
-   D        G
+   A        D
 3. U stánků na levnou krásu,
-   D          Gm
+   A          Dm
    postávaj a ze slov a hlasů,
-   D             A                     D    D7
+   A             E                     A    A7
    poznávám, jak málo jsme jim stačili dát.
 
-         G                  A
+         D                  E
 Ref: Jen zahlídli svět, maj na duši vrásky,
-2x       D        G
-     tak málo je, málo je lásky,
-     D              A                     D
+         A        D
+2x   tak málo je, málo je lásky,
+     A              E                     A
      ztracená víra, hrozny z vinic neposbírá.
 `,
 } satisfies SongInput

@@ -2,6 +2,7 @@ import type { SongInput } from '../types'
 
 export default {
   title: 'Bůh a nebe',
+  toLearn: true,
   artist: 'UDG',
   key: 'C',
   notes: `4/4. Forma:

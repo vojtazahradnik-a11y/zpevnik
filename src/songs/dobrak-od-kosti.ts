@@ -7,12 +7,9 @@ export default {
   notes: `4/4. Akordy podle tvého papíru (Asus4, Cadd9), text napasovaný.
 G Cadd9 na konci sloky = dvě půlové.`,
   patterns: [
-    { name: 'Sloka – takt A (3×)', strokes: 'B...D.DU', note: 'první úder basem' },
-    { name: 'Sloka – takt B (1×)', strokes: 'UD..D.DU' },
-    { name: 'Ref + Bridge (A, B, A, B…)', strokes: 'D...D.DU' },
-    { name: '…takt B', strokes: 'UD..D.DU' },
-    { name: 'Ref 2 – G Cadd9 G (7. takt)', strokes: 'D.DU..UD', note: 'G na 1, Cadd9 na 2, G na 4+' },
-    { name: 'Ref 2 – Cadd9 G Cadd9 (8. takt)', strokes: 'DU.UD.D.', note: 'Cadd9 na 1, G na 2+, Cadd9 na 4' },
+    { name: 'Sloka, Bridge', strokes: ['D...D.DU', '.UD.D.DU'], note: '1. řádek 3×, pak 2. řádek' },
+    { name: 'Ref', strokes: ['D...D.DU', '.UD.D.DU'] },
+    { name: 'G / Cadd9', note: 'v půlce změna' },
   ],
   text: `
 Intro:   | D | Asus4 | G | % |

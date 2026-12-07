@@ -7,10 +7,10 @@ React 19 + Vite + TypeScript, react-router (HashRouter). Komunikace s uživatele
 
 ## Přidání písničky (uživatel pošle text / obrázek se zpěvníkem)
 - Nový soubor `src/songs/<slug-bez-diakritiky>.ts`, `export default {...} satisfies SongInput` – načte se sám (import.meta.glob).
-- Pole: `title`, `artist?`, `capo?`, `key?`, `notes?`, `images?`, `patterns?`, `toLearn?`, `text`.
+- Pole: `title`, `artist?`, `capo?`, `key?`, `notes?`, `images?`, `patterns?`, `toLearn?`, `inProgress?`, `text`.
 - `toLearn: true` → písnička je v seznamu v oddílu „To learn“.
 - `patterns`: rytmus pravé ruky `{ name, strokes?, text?, note? }`; `strokes` 8 (osminy) / 16 (šestnáctiny) znaků:
-  `D` dolů, `U` nahoru, `X` dušený, `B` bas, `.` nic. `text` = taby / brnkání (monospace).
+  `D` dolů, `U` nahoru, `X` dušený, `B` bas, `.` nic; víc řádků pod sebou = pole `['D...D.DU', '.UD.D.DU']`. `text` = taby / brnkání (monospace).
 - Forma bez textu: řádky `Sloka: |: D | Asus4 | G | % :|` (akordy se obarví a mají prstoklady).
 - `text`: akordy NAD textem zarovnané mezerami (monospace) – formát uživatele; nebo inline `[Am]`.
   Značky `1.`, `Ref:`, `R:` na začátku řádku; pokračovací řádky odsazené 3 mezerami.
@@ -29,12 +29,12 @@ React 19 + Vite + TypeScript, react-router (HashRouter). Komunikace s uživatele
   „B|g e h g“) → `patterns.text` s řádkem dob; nejisté čtení rukopisu poznamenat v `notes` a zeptat se.
 - **Forma v `notes` vždy po řádcích pod sebou** (Intro 2× / Sloka 4× / Ref 2× …), ne v jednom řádku s „·“.
 - Mezihry typu „G, D, Am, C“ → samostatný řádek akordů bez čárek (aby se obarvily).
-- „dej do to learn“ → `toLearn: true`.
+- „dej do to learn“ → `toLearn: true`; „in progress“ → `inProgress: true` (oddíl nad To learn).
 - Zarovnání ze screenshotu: sloupec akordu = (x akordu − x začátku řádku) / šířka znaku (~9,3 px; změřit
   podle délky řádku). Řádky skládat skriptem (akord na sloupec, min. 1 mezera mezi akordy), ne ručně.
 - Text **nestahovat z webu sám** (autorská práva, web je veřejný) – texty posílá uživatel. Lidovky lze napsat.
 - Po přidání: `npm test`, `npm run lint`, `npm run build`, screenshot kontrola (headless Chrome + `vite preview`),
-  commit + push (nasazení).
+  kontrola na localhostu. Push/nasazení jen na pokyn uživatele.
 
 ## Obrázky (pattern, rytmus…)
 - Soubor do `public/images/<slug>-<co>.png`, v písničce `images: ['images/…']`.
@@ -51,6 +51,8 @@ React 19 + Vite + TypeScript, react-router (HashRouter). Komunikace s uživatele
 
 ## Nasazení (mobil) – GitHub Pages
 - URL: https://vojtazahradnik-a11y.github.io/zpevnik/ · repo `vojtazahradnik-a11y/zpevnik` (veřejné).
-- Po každé změně: `npm test && npm run build` lokálně, pak commit + `git push` → GitHub Action
+- **Nasazovat (push) JEN když o to uživatel řekne.** Jinak jen lokálně: běží `npm run dev` (http://localhost:5173),
+  uživatel kontroluje tam (Vite se po uložení sám obnoví).
+- Nasazení: `npm test && npm run build`, pak commit + `git push` → GitHub Action
   (`.github/workflows/deploy.yml`) otestuje, sestaví a nasadí (~1 min). Stav: `gh run list`.
 - Commity s noreply e-mailem (nastaveno v lokálním git configu repa).

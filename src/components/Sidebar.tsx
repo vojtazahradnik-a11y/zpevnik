@@ -15,8 +15,11 @@ export function Sidebar() {
 
   const q = normalize(query.trim())
   const matching = q ? songs.filter((s) => normalize(`${s.title} ${s.artist ?? ''}`).includes(q)) : songs
-  // „To learn“ až na konci, ať Enter otevře první zobrazenou
-  const visible = [...matching.filter((s) => !s.toLearn), ...matching.filter((s) => s.toLearn)]
+  // pořadí jako v seznamu, ať Enter otevře první zobrazenou
+  const known = matching.filter((s) => !s.toLearn && !s.inProgress)
+  const inProgress = matching.filter((s) => s.inProgress)
+  const toLearn = matching.filter((s) => s.toLearn && !s.inProgress)
+  const visible = [...known, ...inProgress, ...toLearn]
 
   return (
     <aside className="sidebar">
@@ -46,11 +49,17 @@ export function Sidebar() {
       </div>
       <nav>
         {visible.length === 0 && <p className="none">Nic nenalezeno</p>}
-        <SongGroup songs={visible.filter((s) => !s.toLearn)} />
-        {visible.some((s) => s.toLearn) && (
+        <SongGroup songs={known} />
+        {inProgress.length > 0 && (
+          <>
+            <h2 className="group-title">In progress</h2>
+            <SongGroup songs={inProgress} />
+          </>
+        )}
+        {toLearn.length > 0 && (
           <>
             <h2 className="group-title">To learn</h2>
-            <SongGroup songs={visible.filter((s) => s.toLearn)} />
+            <SongGroup songs={toLearn} />
           </>
         )}
       </nav>

@@ -10,6 +10,8 @@ export interface SongInput {
   notes?: string
   /** true = písnička se teprve učím → v seznamu v oddílu „To learn“. */
   toLearn?: boolean
+  /** true = právě se učím → v seznamu v oddílu „In progress“ (nad „To learn“). */
+  inProgress?: boolean
   /** Obrázky z public/images/, např. 'images/nad-stadem-koni-pattern.png'. */
   images?: string[]
   /**
@@ -39,7 +41,8 @@ export interface ChordShape {
 
 export interface StrumPattern {
   name: string
-  strokes?: string
+  /** jeden řádek, nebo víc řádků pod sebou (pod jednou hlavičkou dob) */
+  strokes?: string | string[]
   text?: string
   note?: string
 }

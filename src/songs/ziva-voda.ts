@@ -2,6 +2,7 @@ import type { SongInput } from '../types'
 
 export default {
   title: 'Živá voda',
+  inProgress: true,
   artist: 'Aneta Langerová',
   capo: 1,
   key: 'E',

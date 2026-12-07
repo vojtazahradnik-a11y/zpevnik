@@ -2,6 +2,7 @@ import type { SongInput } from '../types'
 
 export default {
   title: 'Já ti prstýnek dám',
+  toLearn: true,
   artist: 'táborové písně',
   key: 'C',
   text: `
