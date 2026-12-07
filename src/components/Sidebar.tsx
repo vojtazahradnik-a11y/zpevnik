@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router'
 import { songs } from '../data/songs'
+import type { Song } from '../types'
 import { useTheme } from '../hooks/useTheme'
 import { AboutFooter } from './AboutFooter'
 
@@ -13,7 +14,9 @@ export function Sidebar() {
   const { theme, toggleTheme } = useTheme()
 
   const q = normalize(query.trim())
-  const visible = q ? songs.filter((s) => normalize(`${s.title} ${s.artist ?? ''}`).includes(q)) : songs
+  const matching = q ? songs.filter((s) => normalize(`${s.title} ${s.artist ?? ''}`).includes(q)) : songs
+  // „To learn“ až na konci, ať Enter otevře první zobrazenou
+  const visible = [...matching.filter((s) => !s.toLearn), ...matching.filter((s) => s.toLearn)]
 
   return (
     <aside className="sidebar">
@@ -42,19 +45,32 @@ export function Sidebar() {
         />
       </div>
       <nav>
-        <ul className="song-list">
-          {visible.map((song) => (
-            <li key={song.id}>
-              <NavLink to={`/${song.id}`}>
-                {song.title}
-                {song.artist && <span className="artist">{song.artist}</span>}
-              </NavLink>
-            </li>
-          ))}
-          {visible.length === 0 && <li className="none">Nic nenalezeno</li>}
-        </ul>
+        {visible.length === 0 && <p className="none">Nic nenalezeno</p>}
+        <SongGroup songs={visible.filter((s) => !s.toLearn)} />
+        {visible.some((s) => s.toLearn) && (
+          <>
+            <h2 className="group-title">To learn</h2>
+            <SongGroup songs={visible.filter((s) => s.toLearn)} />
+          </>
+        )}
       </nav>
       <AboutFooter />
     </aside>
+  )
+}
+
+function SongGroup({ songs }: { songs: Song[] }) {
+  if (songs.length === 0) return null
+  return (
+    <ul className="song-list">
+      {songs.map((song) => (
+        <li key={song.id}>
+          <NavLink to={`/${song.id}`}>
+            {song.title}
+            {song.artist && <span className="artist">{song.artist}</span>}
+          </NavLink>
+        </li>
+      ))}
+    </ul>
   )
 }

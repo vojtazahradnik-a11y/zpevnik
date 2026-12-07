@@ -2,6 +2,7 @@ import type { SongInput } from '../types'
 
 export default {
   title: 'Let It Be',
+  toLearn: true,
   artist: 'The Beatles',
   key: 'C',
   notes: `4/4. F Em Dm = po čtvrťových (tercie).

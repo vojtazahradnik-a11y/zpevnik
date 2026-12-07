@@ -7,7 +7,8 @@ React 19 + Vite + TypeScript, react-router (HashRouter). Komunikace s uživatele
 
 ## Přidání písničky (uživatel pošle text / obrázek se zpěvníkem)
 - Nový soubor `src/songs/<slug-bez-diakritiky>.ts`, `export default {...} satisfies SongInput` – načte se sám (import.meta.glob).
-- Pole: `title`, `artist?`, `capo?`, `key?`, `notes?`, `images?`, `patterns?`, `text`.
+- Pole: `title`, `artist?`, `capo?`, `key?`, `notes?`, `images?`, `patterns?`, `toLearn?`, `text`.
+- `toLearn: true` → písnička je v seznamu v oddílu „To learn“.
 - `patterns`: rytmus pravé ruky `{ name, strokes?, text?, note? }`; `strokes` 8 (osminy) / 16 (šestnáctiny) znaků:
   `D` dolů, `U` nahoru, `X` dušený, `B` bas, `.` nic. `text` = taby / brnkání (monospace).
 - Forma bez textu: řádky `Sloka: |: D | Asus4 | G | % :|` (akordy se obarví a mají prstoklady).

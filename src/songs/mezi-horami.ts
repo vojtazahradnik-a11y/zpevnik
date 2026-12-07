@@ -2,6 +2,7 @@ import type { SongInput } from '../types'
 
 export default {
   title: 'Mezi horami',
+  toLearn: true,
   artist: 'Čechomor',
   key: 'Dm',
   notes: `4/4. Brnkání: B | g h g (bas, g, h, g).`,

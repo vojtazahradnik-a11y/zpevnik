@@ -84,7 +84,17 @@ button { font: inherit; color: inherit; }
 .song-list a:hover { background: var(--hover); }
 .song-list a.active { background: var(--selected); }
 .song-list .artist { display: block; font-size: 12px; color: var(--muted); }
-.song-list .none { padding: 6px 10px; color: var(--muted); }
+.sidebar .none { margin: 0; padding: 10px 18px; color: var(--muted); }
+.group-title {
+  margin: 8px 18px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
 /* ---------- patička: verze, autor, O mně ---------- */
 .side-foot {

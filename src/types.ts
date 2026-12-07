@@ -8,6 +8,8 @@ export interface SongInput {
   key?: string
   /** Volné poznámky (rytmus, struktura, tipy). Víc řádků je OK. */
   notes?: string
+  /** true = písnička se teprve učím → v seznamu v oddílu „To learn“. */
+  toLearn?: boolean
   /** Obrázky z public/images/, např. 'images/nad-stadem-koni-pattern.png'. */
   images?: string[]
   /**
