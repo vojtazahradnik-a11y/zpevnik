@@ -10,7 +10,7 @@ function Grid({ strokes }: { strokes: string }) {
   const chars = [...strokes.toUpperCase()]
   const counts = COUNTS[chars.length] ?? chars.map((_, i) => String(i + 1))
   return (
-    <div className="strum-grid" style={{ gridTemplateColumns: `repeat(${chars.length}, 1.6em)` }}>
+    <div className="strum-grid" style={{ gridTemplateColumns: `repeat(${chars.length}, ${chars.length > 8 ? 1.5 : 2.2}em)` }}>
       {counts.map((c, i) => (
         <span key={`c${i}`} className={`count${c.match(/\d/) ? ' beat' : ''}`}>{c}</span>
       ))}

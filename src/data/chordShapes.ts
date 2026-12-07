@@ -19,6 +19,17 @@ export const CHORD_SHAPES: Record<string, ChordShape> = {
   'F#m': { frets: '244222', fingers: '134111' },
   Hm: { frets: 'x24432', fingers: '013421' },
 
+  // ---- septakordy / maj7 ----
+  A7: { frets: 'x02020', fingers: '002030' },
+  C7: { frets: 'x32310', fingers: '032410' },
+  D7: { frets: 'xx0212', fingers: '000213' },
+  E7: { frets: '020100', fingers: '020100' },
+  G7: { frets: '320001', fingers: '320001' },
+  H7: { frets: 'x21202', fingers: '021304' },
+  Fmaj7: { frets: 'xx3210', fingers: '003210' },
+  Bmaj7: { frets: 'x13231', fingers: '013241' },
+  Gm: { frets: '310033', fingers: '210034' },
+
   // ---- sus / add ----
   Asus2: { frets: 'x02200', fingers: '001200' },
   Asus4: { frets: 'x02230', fingers: '001230' },

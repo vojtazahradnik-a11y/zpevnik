@@ -72,9 +72,10 @@ export function SongView({ song }: { song: Song }) {
         </div>
       )}
 
-      {song.patterns && song.patterns.length > 0 && <StrumPatterns patterns={song.patterns} />}
-
-      {showChords && <ChordList chords={chords} />}
+      <div className="song-aids">
+        {showChords && <ChordList chords={chords} />}
+        {song.patterns && song.patterns.length > 0 && <StrumPatterns patterns={song.patterns} />}
+      </div>
 
       <div style={{ fontSize }}>
         <SongBody lines={lines} />

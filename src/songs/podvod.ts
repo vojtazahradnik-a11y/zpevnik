@@ -1,0 +1,49 @@
+import type { SongInput } from '../types'
+
+export default {
+  title: 'Podvod',
+  artist: 'Nedvědi',
+  key: 'Em',
+  patterns: [
+    {
+      name: 'Vybrnkávání',
+      text: `
+1   +   2   +   3   +   4   +
+B | g   h   g   e   g   h   g`,
+      note: 'B = basová struna akordu',
+    },
+  ],
+  text: `
+   Emi                                     Ami
+1. Na dlani jednu z tvých řas, do tmy se koukám,
+   D                                 G
+   hraju si písničky tvý, co jsem ti psal,
+            Ami                Ami/C            Emi
+   je skoro půlnoc a z kostela zvon mi noc připomíná,
+            Ami                       H7
+   půjdu se mejt a pozhasínám, co bude dál?
+
+2. Pod polštář dopisů pár, co poslalas, dávám,
+   píšeš, že ráda mě máš a trápí tě stesk,
+   je skoro půlnoc a z kostela zvon mi noc připomíná,
+   půjdu se mejt a pozhasínám, co bude dál?
+
+                 Ami
+R: Chtěl jsem to ráno, kdy naposled snídal jsem s tebou,
+      Emi
+   ti říct, že už ti nezavolám,
+                     Ami                 D
+   pro jednu pitomou holku, pro pár nocí touhy
+               G                      H7
+   podved jsem všechno, o čem doma si sníš,
+                Emi Emi  Ami
+   teď je mi to líto.
+
+3. Kolikrát člověk může mít rád tak opravdu z lásky,
+   dvakrát či třikrát – to ne, i jednou je dost,
+   je skoro půlnoc a z kostela zvon mi noc připomíná,
+   půjdu se mejt a pozhasínám, co bude dál?
+R:
+R:
+`,
+} satisfies SongInput

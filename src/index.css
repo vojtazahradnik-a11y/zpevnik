@@ -163,7 +163,7 @@ button { font: inherit; color: inherit; }
 /* ---------- písnička ---------- */
 .main { flex: 1; min-width: 0; overflow-y: auto; }
 .empty { padding: 40px; color: var(--muted); margin: 0; }
-.song { padding: 24px 32px 80px; max-width: 960px; }
+.song { padding: 24px 32px 80px; max-width: 1400px; }
 .song-head { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
 .song-head .back { display: none; }
 .titles { flex: 1; min-width: 200px; }
@@ -205,17 +205,21 @@ button { font: inherit; color: inherit; }
 .chord, .seg .c { color: var(--chord); font-weight: 700; }
 .label { font-weight: 700; }
 
+/* ---------- prstoklady + rytmus vedle sebe ---------- */
+.song-aids { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 40px; margin-bottom: 20px; }
+.song-aids > .chord-list { margin-bottom: 0; }
+
 /* ---------- rytmus pravé ruky ---------- */
-.patterns { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 20px; }
-.pattern h4 { margin: 0 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
-.pattern pre { margin: 0; font: 13px/1.35 ui-monospace, 'SF Mono', Menlo, monospace; }
-.pattern small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); max-width: 32em; }
+.patterns { display: flex; flex-wrap: wrap; gap: 14px 32px; flex: 1 1 320px; }
+.pattern h4 { margin: 0 0 6px; font-size: 14px; color: var(--muted); font-weight: 600; }
+.pattern pre { margin: 0; font: 15px/1.4 ui-monospace, 'SF Mono', Menlo, monospace; }
+.pattern small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); max-width: 32em; }
 .strum-grid { display: grid; text-align: center; font-family: ui-monospace, Menlo, monospace; }
-.strum-grid .count { font-size: 11px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.strum-grid .count { font-size: 15px; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
 .strum-grid .count.beat { color: var(--fg); font-weight: 700; }
-.strum-grid .stroke { font-size: 20px; line-height: 1.3; font-weight: 700; }
-.strum-grid .s-X { color: var(--muted); font-size: 15px; }
-.strum-grid .s-B { color: var(--chord); font-size: 14px; }
+.strum-grid .stroke { font-size: 30px; line-height: 1.3; font-weight: 700; }
+.strum-grid .s-X { color: var(--muted); font-size: 22px; }
+.strum-grid .s-B { color: var(--chord); font-size: 20px; }
 
 /* ---------- prstoklady ---------- */
 .chord-list { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 20px; }
