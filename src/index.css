@@ -98,23 +98,18 @@ button { font: inherit; color: inherit; }
 }
 .link { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; text-decoration: underline dotted; }
 .link:hover { color: var(--fg); }
-.about {
-  width: min(360px, 90vw);
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--bg);
-  color: var(--fg);
-}
-.about::backdrop { background: rgba(0, 0, 0, 0.4); }
-.about-body { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px; text-align: center; }
-.about-body h2 { margin: 4px 0 0; font-size: 20px; }
-.about-body p { margin: 0; }
-.about-body small { color: var(--muted); }
-.about-body .btn { margin-top: 8px; }
+.about-page { padding: 32px; max-width: 720px; }
+.about-page .back { display: none; margin-bottom: 14px; }
+.about-page header { display: flex; align-items: center; gap: 24px; margin-bottom: 24px; }
+.about-page h2 { margin: 0 0 6px; font-size: 26px; }
+.about-page header p { margin: 0; }
+.about-page h3 { margin: 24px 0 6px; font-size: 18px; color: var(--chord); }
+.about-page section p { margin: 0 0 10px; line-height: 1.6; }
+.about-version { display: block; margin-top: 32px; color: var(--muted); }
 .avatar {
-  width: 96px;
-  height: 96px;
+  flex: none;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   object-fit: cover;
   display: grid;
@@ -239,7 +234,9 @@ button { font: inherit; color: inherit; }
   .main { display: none; }
   .on-song .sidebar { display: none; }
   .on-song .main { display: block; }
-  .song-head .back { display: inline-flex; }
+  .song-head .back, .about-page .back { display: inline-flex; }
+  .about-page { padding: 16px 16px 60px; }
+  .about-page header { flex-direction: column; text-align: center; gap: 14px; }
   .song { padding: 14px 14px 60px; }
   .chord-list { gap: 4px 10px; }
   .chord-diagram svg { width: 64px; height: auto; }

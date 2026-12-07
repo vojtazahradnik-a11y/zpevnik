@@ -1,4 +1,5 @@
 import { Route, Routes, useMatch, useParams } from 'react-router'
+import { AboutPage } from './components/AboutPage'
 import { Sidebar } from './components/Sidebar'
 import { SongView } from './components/SongView'
 import { findSong } from './data/songs'
@@ -19,6 +20,7 @@ export default function App() {
       <main className="main">
         <Routes>
           <Route index element={<p className="empty">Vyber písničku vlevo.</p>} />
+          <Route path="o-mne" element={<AboutPage />} />
           <Route path=":songId" element={<SongPage />} />
         </Routes>
       </main>
