@@ -25,7 +25,8 @@ React 19 + Vite + TypeScript, react-router (HashRouter). Komunikace s uživatele
 ## Vzhled
 - Výchozí světlý režim, černý text, červené akordy; přepínač ☾/☀ v seznamu (localStorage `theme`).
 
-## Nasazení (mobil) – Claude artifact
-- Artifact `573d6d4f-…` byl 2026-12-07 smazán / není dostupný → při dalším nasazení vytvořit nový (bez slug) a slug sem zapsat.
-- Po každé změně: `npm run build` → `publish_files` se všemi soubory z `dist/` (index.html, assets/*, images/*),
-  `mode: "replace"` (názvy assets mají hash, staré se tak smažou), `base_version` z get_artifact.
+## Nasazení (mobil) – GitHub Pages
+- URL: https://vojtazahradnik-a11y.github.io/zpevnik/ · repo `vojtazahradnik-a11y/zpevnik` (veřejné).
+- Po každé změně: `npm test && npm run build` lokálně, pak commit + `git push` → GitHub Action
+  (`.github/workflows/deploy.yml`) otestuje, sestaví a nasadí (~1 min). Stav: `gh run list`.
+- Commity s noreply e-mailem (nastaveno v lokálním git configu repa).
